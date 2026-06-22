@@ -8,6 +8,7 @@ import "dotenv/config";
 import usersRouter from "./routes/users.js";
 import tryABRouter from "./routes/try_ab.js";
 import tryPagesRouter from "./routes/try_pages.js";
+import tryZodRouter from "./routes/try_zod.js";
 
 // 建立伺服器主物件
 const app = express();
@@ -28,6 +29,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/users", usersRouter);
 app.use("/try-ab", tryABRouter);
 app.use("/try-pages", tryPagesRouter);
+app.use("/try-zod", tryZodRouter);
 
 const port = Number(process.env.PORT) || 3002;
 app.listen(port, () => {
