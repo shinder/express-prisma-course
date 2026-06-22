@@ -4,6 +4,8 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 // 載入環境變數設定檔
 import "dotenv/config";
+// CORS
+import cors from "cors";
 // Session(SessionData 型別由 src/types/session.d.ts 擴展,tsconfig 自動納入)
 import session from "express-session";
 import sessionFileStore from "session-file-store";
@@ -17,6 +19,38 @@ const FileStore = sessionFileStore(session);
 
 // 建立伺服器主物件
 const app = express();
+
+// CORS 白名單設定
+const allowedOrigins = [
+  "http://localhost:3000", // React 開發伺服器
+  "http://localhost:3001", // 另一個前端開發埠
+  "http://localhost:5173", // Vite 開發伺服器
+  "http://127.0.0.1:3000",
+  "http://127.0.0.1:5173",
+  // 生產環境域名
+  process.env.FRONTEND_URL || "https://your-production-domain.com",
+];
+
+const corsOptions = {
+  origin: function (
+    origin: string | undefined,
+    callback: (err: Error | null, allow?: boolean) => void,
+  ) {
+    // 允許沒有 origin 的請求(例如行動 App、Postman、curl)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS policy: Origin ${origin} is not allowed`));
+    }
+  },
+  credentials: true, // 允許攜帶 cookies 與認證資訊
+  optionsSuccessStatus: 200, // 部分舊版瀏覽器無法正確處理 204
+};
+
+// 套用 CORS 設定(cors 套件會自動處理 OPTIONS preflight 請求)
+app.use(cors(corsOptions));
 
 // 設定靜態內容資料夾
 app.use(express.static("public"));
