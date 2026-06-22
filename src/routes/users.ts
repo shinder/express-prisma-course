@@ -167,4 +167,11 @@ router.get("/shin", async (req: Request, res: Response) => {
   res.json(users);
 });
 
+// $executeRaw:執行非 SELECT(INSERT/UPDATE/DELETE),回傳受影響的列數
+router.get("/exec", async (req: Request, res: Response) => {
+  const affectedRows = await prisma.$executeRaw`
+  UPDATE users SET first_name = ${"New Name"} WHERE id = ${1}`;
+  res.json({ affectedRows });
+});
+
 export default router;
