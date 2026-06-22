@@ -14,6 +14,7 @@ import usersRouter from "./routes/users.js";
 import tryABRouter from "./routes/try_ab.js";
 import tryPagesRouter from "./routes/try_pages.js";
 import tryZodRouter from "./routes/try_zod.js";
+import apiContactsRouter from "./routes/api-contacts.js";
 
 const FileStore = sessionFileStore(session);
 
@@ -94,6 +95,7 @@ app.use("/users", usersRouter);
 app.use("/try-ab", tryABRouter);
 app.use("/try-pages", tryPagesRouter);
 app.use("/try-zod", tryZodRouter);
+app.use("/api/contacts", apiContactsRouter);
 
 const port = Number(process.env.PORT) || 3002;
 app.listen(port, () => {
