@@ -1,0 +1,24 @@
+# 講義原始檔(symlink)
+docs/express-prisma.md
+
+# 相依套件
+node_modules/
+
+# 編譯輸出
+dist/
+
+# Prisma 產生的 Client
+src/generated/
+
+# 環境變數(含機密,改用 .env.example 範本)
+.env
+
+# Session 檔案儲存
+sessions/
+
+# Tailwind 編譯輸出
+public/css/app.css
+
+# 系統與編輯器雜項
+.DS_Store
+*.log
