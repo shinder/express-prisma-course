@@ -11,5 +11,21 @@
     "statusBar.debuggingForeground": "#FBF9F8",
     "statusBar.noFolderBackground": "#6D4C41",
     "statusBar.noFolderForeground": "#FBF9F8"
+  },
+
+  // 使用工作區安裝的 TypeScript 版本(本專案為 6.x)
+  "typescript.tsdk": "node_modules/typescript/lib",
+
+  // Prisma schema 存檔時自動格式化(需 Prisma.prisma 外掛)
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma",
+    "editor.formatOnSave": true
+  },
+
+  // 搜尋時排除自動產生 / 編譯輸出的目錄,讓搜尋結果更乾淨
+  "search.exclude": {
+    "**/dist": true,
+    "**/src/generated": true,
+    "**/pnpm-lock.yaml": true
   }
 }
