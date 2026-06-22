@@ -1,14 +1,19 @@
 // 匯入套件及型別定義(類別、介面)
 import express from "express";
 // verbatimModuleSyntax 為 true 時,型別 import 必須明確標示
-import type { Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 // 載入環境變數設定檔
 import "dotenv/config";
+// Session(SessionData 型別由 src/types/session.d.ts 擴展,tsconfig 自動納入)
+import session from "express-session";
+import sessionFileStore from "session-file-store";
 // 路由
 import usersRouter from "./routes/users.js";
 import tryABRouter from "./routes/try_ab.js";
 import tryPagesRouter from "./routes/try_pages.js";
 import tryZodRouter from "./routes/try_zod.js";
+
+const FileStore = sessionFileStore(session);
 
 // 建立伺服器主物件
 const app = express();
@@ -19,6 +24,31 @@ app.use(express.static("public"));
 app.use(express.json());
 // 解析 URL-encoded body 的中介軟體
 app.use(express.urlencoded({ extended: true }));
+
+// 設定 Express Session(以檔案儲存 session 資料)
+app.use(
+  session({
+    saveUninitialized: false, // 新用戶未使用到 session 時不建立 session 與發 cookie
+    resave: false, // 沒變更內容不強制回存
+    secret: process.env.SESSION_SECRET || "development-session-secret",
+    cookie: {
+      maxAge: 24 * 60 * 60 * 1000, // 24 小時
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true, // 防止 XSS 讀取 cookie
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    },
+    store: new FileStore({
+      path: process.env.SESSION_PATH || "./sessions",
+      ttl: 86400, // 24 小時過期
+    }),
+  }),
+);
+
+// 讓所有 EJS 模板都能使用 session 變數
+app.use((req: Request, res: Response, next: NextFunction) => {
+  res.locals.session = req.session;
+  next();
+});
 
 // 網站根目錄頁面
 app.get("/", (req: Request, res: Response) => {
