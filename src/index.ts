@@ -4,6 +4,9 @@ import express from "express";
 import type { Request, Response } from "express";
 // 載入環境變數設定檔
 import "dotenv/config";
+// 路由
+import usersRouter from "./routes/users.js";
+import tryABRouter from "./routes/try_ab.js";
 
 // 建立伺服器主物件
 const app = express();
@@ -19,6 +22,10 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req: Request, res: Response) => {
   res.send("歡迎來到 Express + TS !");
 });
+
+// 掛載路由
+app.use("/users", usersRouter);
+app.use("/try-ab", tryABRouter);
 
 const port = Number(process.env.PORT) || 3002;
 app.listen(port, () => {
