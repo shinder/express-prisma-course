@@ -16,9 +16,6 @@ src/generated/
 # Session 檔案儲存
 sessions/
 
-# Tailwind 編譯輸出
-public/css/app.css
-
 # 系統與編輯器雜項
 .DS_Store
 *.log

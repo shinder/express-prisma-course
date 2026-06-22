@@ -14,7 +14,6 @@
 - **cors**:CORS 白名單
 - **bcrypt**:密碼雜湊比對
 - **jsonwebtoken**:JWT 認證
-- **Tailwind CSS** + **daisyUI**:前端樣式
 
 ## 環境需求
 
@@ -51,7 +50,7 @@ pnpm run seed
 ## 啟動
 
 ```bash
-pnpm dev      # 開發模式(tsx watch + Tailwind watch)
+pnpm dev      # 開發模式(tsx watch 自動重啟)
 pnpm build    # 編譯成 dist/
 pnpm start    # 以 node 執行編譯後的 dist/index.js
 ```
@@ -132,7 +131,6 @@ pnpm start    # 以 node 執行編譯後的 dist/index.js
 ├── prisma.config.ts         # Prisma 7 設定(datasource、seed)
 ├── src/
 │   ├── index.ts             # 主程式(middleware、路由掛載)
-│   ├── css/app.css          # Tailwind + daisyUI
 │   ├── generated/prisma/    # Prisma Client(自動產生,不納入版控)
 │   ├── interfaces/          # Member、JwtPayload、ApiResponse 介面
 │   ├── middleware/jwt.ts    # JWT 解析與認證中介軟體

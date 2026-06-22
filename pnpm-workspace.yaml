@@ -1,7 +1,6 @@
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
-  '@tailwindcss/oxide': true
   '@prisma/engines': true
   prisma: true
   bcrypt: true

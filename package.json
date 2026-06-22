@@ -4,10 +4,7 @@
   "description": "Node/Express 使用 TypeScript 和 Prisma 的教學範例專案",
   "type": "module",
   "scripts": {
-    "tw": "tailwindcss -i ./src/css/app.css -o ./public/css/app.css --watch",
-    "build:css": "tailwindcss -i ./src/css/app.css -o ./public/css/app.css --minify",
-    "dev": "concurrently \"pnpm run tw\" \"pnpm run dev:server\"",
-    "dev:server": "tsx watch src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "seed": "tsx prisma/seed.ts",
     "start": "node dist/index.js",
@@ -34,7 +31,6 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.1",
     "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
@@ -42,10 +38,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.0.0",
     "@types/session-file-store": "^1.2.6",
-    "concurrently": "^10.0.3",
-    "daisyui": "^5.5.23",
     "prisma": "^7.8.0",
-    "tailwindcss": "^4.3.1",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"
   }
